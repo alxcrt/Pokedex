@@ -10,11 +10,13 @@ import { useNavigate } from 'react-router-dom';
 import Pokedex from '../../assets/Pokedex.png';
 
 import axios from 'axios';
+import usePageHead from '../../hooks/usePageHead';
 
 const pokemonsOnPage = 24;
 const MAX_POKEMON_ID = 898;
 
 export default function Home() {
+  usePageHead('Pokédex, search 898 Pokémon', '/');
   const { pokedex, setPokedex } = usePokedex();
   const [filteredPokedex, setFilteredPokedex] = useState([]);
   const [loading, setLoading] = useState(true);
