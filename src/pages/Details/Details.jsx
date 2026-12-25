@@ -4,11 +4,17 @@ import PokeDetails from '../../components/PokeDetails';
 import PokeLoading from '../../components/PokeLoading';
 
 import axios from 'axios';
+import usePageHead from '../../hooks/usePageHead';
 
 export default function Details() {
   const { id } = useParams();
   const [pokemon, setPokemon] = useState(null);
   const [isLoading, setIsLoadind] = useState(true);
+  const name = pokemon?.name;
+  usePageHead(
+    name && `${name[0].toUpperCase()}${name.slice(1)}, Pokédex`,
+    `/pokemon/${pokemon?.id ?? id}`
+  );
 
   const getPokemon = async (id) => {
     const data = await axios

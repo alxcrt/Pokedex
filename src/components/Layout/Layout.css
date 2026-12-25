@@ -8,3 +8,9 @@
 .content-wrapper {
   width: 1080px;
 }
+
+.made-by {
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+}

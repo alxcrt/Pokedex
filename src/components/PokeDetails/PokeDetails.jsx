@@ -22,6 +22,10 @@ const pokemonGifUrl = (name, id) => {
 const pokemonSpriteUrl = (name) =>
   `https://img.pokemondb.net/sprites/home/normal/${name}.png`;
 
+/** The API gives every language in one list, in no fixed order. */
+const english = (entries) =>
+  entries.find((entry) => entry.language.name === 'en');
+
 export default function PokeDetails({ pokemon }) {
   return (
     <div className="PokeDetailsPage">
@@ -41,7 +45,7 @@ export default function PokeDetails({ pokemon }) {
             #{pokemon.id.toString().padStart(3, '0')}
           </p>
           <p className="PokeDetails-name">{pokemon.name}</p>
-          <p className="PokeDetails-genus">{pokemon.species.genera[7].genus}</p>
+          <p className="PokeDetails-genus">{english(pokemon.species.genera)?.genus}</p>
           <div className="PokeDetails-types">
             {pokemon.types.map((type) => (
               <Link to={`/?type=${type.type.name}`} key={type.type.name}>
@@ -57,9 +61,10 @@ export default function PokeDetails({ pokemon }) {
             <p className="PokeDetails-title">pokédex entry</p>
             <p className="PokeDetails-description">
               {/* Remove \f */}
-              {pokemon.species.flavor_text_entries[
-                pokemon.id <= 649 ? 1 : 6
-              ].flavor_text.replace(/\f/g, ' ')}
+              {english(pokemon.species.flavor_text_entries)?.flavor_text.replace(
+                /\f/g,
+                ' '
+              )}
             </p>
           </div>
           <div className="PokeDetails-section">
